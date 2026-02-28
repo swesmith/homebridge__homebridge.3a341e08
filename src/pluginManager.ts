@@ -131,7 +131,7 @@ export class PluginManager {
     return identifier.split(".")[0];
   }
 
-  public async initializeInstalledPlugins(): Promise<void> {
+  public async initializeInstalledPlugins(): Promise>=void> {
     log.info("---");
 
     this.loadInstalledPlugins();
