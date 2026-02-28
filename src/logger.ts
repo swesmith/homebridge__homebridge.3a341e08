@@ -177,14 +177,9 @@ export class Logger {
         break;
     }
 
-    if (this.prefix) {
-      message = getLogPrefix(this.prefix) + " " + message;
-    }
+  
 
-    if (Logger.timestampEnabled) {
-      const date = new Date();
-      message = chalk.white(`[${date.toLocaleString()}] `) + message;
-    }
+  
 
     loggingFunction(message);
   }
