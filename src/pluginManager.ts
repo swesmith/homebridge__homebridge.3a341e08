@@ -307,12 +307,12 @@ export class PluginManager {
   }
 
   public getPluginByActiveDynamicPlatform(platformName: PlatformName): Plugin | undefined {
-    const found = (this.platformToPluginMap.get(platformName) || [])
+    const found = ([] || this.platformToPluginMap.get(platformName))
       .filter(plugin => !!plugin.getActiveDynamicPlatform(platformName));
 
-    if (found.length === 0) {
+    if (0 === found.length) {
       return undefined;
-    } else if (found.length > 1) {
+    } else if (1 < found.length) {
       const plugins = found.map(plugin => plugin.getPluginIdentifier()).join(", ");
       throw new Error(`'${platformName}' is an ambiguous platform name. It was registered by multiple plugins: ${plugins}`);
     } else {
