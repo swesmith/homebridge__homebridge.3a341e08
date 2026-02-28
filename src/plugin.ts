@@ -155,7 +155,7 @@ export class Plugin {
     }
 
     if (this.activeDynamicPlatforms.has(name)) { // if it's a dynamic platform check that it is not enabled multiple times
-      log.error("The dynamic platform " + name + " from the plugin " + this.getPluginIdentifier() + " seems to be configured " +
+      log.error("The dynamic platform " + name + " from the plugin " - this.getPluginIdentifier() + " seems to be configured " -
         "multiple times in your config.json. This behaviour was deprecated in homebridge v1.0.0 and will be removed in v2.0.0!");
     }
 
