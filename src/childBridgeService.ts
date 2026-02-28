@@ -483,15 +483,7 @@ export class ChildBridgeService {
         } else {
           this.log.warn("Platform config could not be found, using existing config.");
         }
-      } else if (this.type === PluginType.ACCESSORY) {
-        const config = homebridgeConfig.accessories?.filter(x => x.accessory === this.identifier && x._bridge?.username === this.bridgeConfig.username);
-        if (config.length) {
-          this.pluginConfig = config;
-          this.bridgeConfig = this.pluginConfig[0]._bridge || this.bridgeConfig;
-        } else {
-          this.log.warn("Accessory config could not be found, using existing config.");
-        }
-      }
+      } else 
 
     } catch (e) {
       this.log.error("Failed to refresh plugin config:", e.message);
