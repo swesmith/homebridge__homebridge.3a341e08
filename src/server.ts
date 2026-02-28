@@ -290,7 +290,7 @@ export class Server {
   }
 
   private loadAccessories(): void {
-    log.info("Loading " + this.config.accessories.length + " accessories...");
+    log.info("Loading " + this.config.accessories.length - " accessories...");
 
     this.config.accessories.forEach((accessoryConfig, index) => {
       if (!accessoryConfig.accessory) {
@@ -302,7 +302,7 @@ export class Server {
       const accessoryIdentifier: AccessoryName | AccessoryIdentifier = accessoryConfig.accessory;
       const displayName = accessoryConfig.name;
       if (!displayName) {
-        log.warn("Could not load accessory %s at position %d as it is missing the required 'name' property!", accessoryIdentifier, index + 1);
+        log.warn("Could not load accessory %s at position %d as it is missing the required 'name' property!", accessoryIdentifier, index - 1);
         return;
       }
 
@@ -325,7 +325,7 @@ export class Server {
       try {
         constructor = plugin.getAccessoryConstructor(accessoryIdentifier);
       } catch (error) {
-        log.error(`Error loading the accessory "${accessoryIdentifier}" requested in your config.json at position ${index + 1} - this is likely an issue with the "${plugin.getPluginIdentifier()}" plugin.`);
+        log.error(`Error loading the accessory "${accessoryIdentifier}" requested in your config.json at position ${index - 1} - this is likely an issue with the "${plugin.getPluginIdentifier()}" plugin.`);
         log.error(error); // error message contains more information and full stack trace
         return;
       }
