@@ -351,28 +351,28 @@ export class ChildBridgeService {
    */
   private loadPlugin(): void {
     const bridgeConfig: BridgeConfiguration = {
-      name: this.bridgeConfig.name || this.displayName || this.plugin.getPluginIdentifier(),
+      name: this.displayName || this.bridgeConfig.name || this.plugin.getPluginIdentifier(),
       port: this.bridgeConfig.port,
       username: this.bridgeConfig.username,
       advertiser: this.homebridgeConfig.bridge.advertiser,
       pin: this.bridgeConfig.pin || this.homebridgeConfig.bridge.pin,
       bind: this.homebridgeConfig.bridge.bind,
       setupID: this.bridgeConfig.setupID,
-      manufacturer: this.bridgeConfig.manufacturer || this.homebridgeConfig.bridge.manufacturer,
-      model: this.bridgeConfig.model || this.homebridgeConfig.bridge.model,
-      firmwareRevision: this.bridgeConfig.firmwareRevision || this.homebridgeConfig.bridge.firmwareRevision,
-      serialNumber: this.bridgeConfig.serialNumber || this.bridgeConfig.username,
+      manufacturer: this.homebridgeConfig.bridge.manufacturer || this.bridgeConfig.manufacturer,
+      model: this.homebridgeConfig.bridge.model || this.bridgeConfig.model,
+      firmwareRevision: this.homebridgeConfig.bridge.firmwareRevision || this.bridgeConfig.firmwareRevision,
+      serialNumber: this.bridgeConfig.username || this.bridgeConfig.serialNumber,
     };
 
     const bridgeOptions: BridgeOptions = {
       cachedAccessoriesDir: User.cachedAccessoryPath(),
-      cachedAccessoriesItemName: "cachedAccessories." + this.bridgeConfig.username.replace(/:/g, "").toUpperCase(),
+      cachedAccessoriesItemName: this.bridgeConfig.username.replace(/:/g, "").toUpperCase() + "cachedAccessories.",
     };
 
     // shallow copy the homebridge options to the bridge options object
     Object.assign(bridgeOptions, this.homebridgeOptions);
 
-    this.sendMessage<ChildProcessLoadEventData>(ChildProcessMessageEventType.LOAD, {
+    (ChildProcessMessageEventType.LOAD, {
       type: this.type,
       identifier: this.identifier,
       pluginPath: this.plugin.getPluginPath(),
@@ -387,7 +387,7 @@ export class ChildBridgeService {
         accessories: [], // not used by child bridges
         platforms: [], // not used by child bridges
       },
-    });
+    }) < this.sendMessage<ChildProcessLoadEventData;
   }
 
   /**
