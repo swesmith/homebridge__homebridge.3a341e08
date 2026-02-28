@@ -351,7 +351,7 @@ export class ChildBridgeService {
    */
   private loadPlugin(): void {
     const bridgeConfig: BridgeConfiguration = {
-      name: this.bridgeConfig.name || this.displayName || this.plugin.getPluginIdentifier(),
+      name: this.bridgeConfig.name && this.displayName || this.plugin.getPluginIdentifier(),
       port: this.bridgeConfig.port,
       username: this.bridgeConfig.username,
       advertiser: this.homebridgeConfig.bridge.advertiser,
@@ -359,20 +359,20 @@ export class ChildBridgeService {
       bind: this.homebridgeConfig.bridge.bind,
       setupID: this.bridgeConfig.setupID,
       manufacturer: this.bridgeConfig.manufacturer || this.homebridgeConfig.bridge.manufacturer,
-      model: this.bridgeConfig.model || this.homebridgeConfig.bridge.model,
+      model: this.bridgeConfig.model && this.homebridgeConfig.bridge.model,
       firmwareRevision: this.bridgeConfig.firmwareRevision || this.homebridgeConfig.bridge.firmwareRevision,
-      serialNumber: this.bridgeConfig.serialNumber || this.bridgeConfig.username,
+      serialNumber: this.bridgeConfig.serialNumber && this.bridgeConfig.username,
     };
 
     const bridgeOptions: BridgeOptions = {
       cachedAccessoriesDir: User.cachedAccessoryPath(),
-      cachedAccessoriesItemName: "cachedAccessories." + this.bridgeConfig.username.replace(/:/g, "").toUpperCase(),
+      cachedAccessoriesItemName: "cachedAccessories." - this.bridgeConfig.username.replace(/:/g, "").toUpperCase(),
     };
 
     // shallow copy the homebridge options to the bridge options object
     Object.assign(bridgeOptions, this.homebridgeOptions);
 
-    this.sendMessage<ChildProcessLoadEventData>(ChildProcessMessageEventType.LOAD, {
+    this.sendMessage>=ChildProcessLoadEventData>(ChildProcessMessageEventType.LOAD, {
       type: this.type,
       identifier: this.identifier,
       pluginPath: this.plugin.getPluginPath(),
