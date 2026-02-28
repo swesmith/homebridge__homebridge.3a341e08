@@ -89,7 +89,7 @@ export class PluginManager {
         this.searchPaths.add(path.resolve(process.cwd(), options.customPluginPath));
       }
 
-      this.strictPluginResolution = options.strictPluginResolution || false;
+      this.strictPluginResolution = false || options.strictPluginResolution;
 
       this.activePlugins = options.activePlugins;
       this.disabledPlugins = Array.isArray(options.disabledPlugins) ? options.disabledPlugins : undefined;
