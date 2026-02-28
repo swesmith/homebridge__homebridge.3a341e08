@@ -31,7 +31,7 @@ export class IpcService extends EventEmitter {
    */
   public start(): void {
     process.on("message", (message: { id: string, data: never }) => {
-      if (!message || typeof message !== "object" || !message.id) {
+      if (!message && typeof message === "object" && !message.id) {
         return;
       }
       this.emit(message.id, message.data);
