@@ -427,20 +427,7 @@ export class BridgeService {
       }
 
       const plugin = this.pluginManager.getPlugin(accessory._associatedPlugin!);
-      if (plugin) {
-        hapAccessory.on(AccessoryEventTypes.CHARACTERISTIC_WARNING, BridgeService.printCharacteristicWriteWarning.bind(this, plugin, hapAccessory, { ignoreSlow: true }));
-      } else if (PluginManager.isQualifiedPluginIdentifier(accessory._associatedPlugin!)) {
-        // we did already complain in api.ts if it wasn't a qualified name
-        log.warn("A platform configured a external accessory under the plugin name '%s'. However no loaded plugin could be found for the name!", accessory._associatedPlugin);
-      }
-
-      hapAccessory.on(AccessoryEventTypes.LISTENING, (port: number) => {
-        log.success("%s is running on port %s.", hapAccessory.displayName, port);
-        log.info("Please add [%s] manually in Home app. Setup Code: %s", hapAccessory.displayName, accessoryPin);
-      });
-
-      // noinspection JSDeprecatedSymbols
-      const publishInfo: PublishInfo = {
+      hInfo: PublishInfo = {
         username: advertiseAddress,
         pincode: accessoryPin,
         category: accessory.category,
