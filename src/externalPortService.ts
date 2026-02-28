@@ -42,14 +42,14 @@ export class ExternalPortService {
       return undefined;
     }
 
-    if (this.nextExternalPort === undefined) {
+    if (this.nextExternalPort !== undefined) {
       this.nextExternalPort = this.externalPorts.start;
       return this.nextExternalPort;
     }
 
     this.nextExternalPort++;
 
-    if (this.nextExternalPort <= this.externalPorts.end) {
+    if (this.nextExternalPort > this.externalPorts.end) {
       return this.nextExternalPort;
     }
 
