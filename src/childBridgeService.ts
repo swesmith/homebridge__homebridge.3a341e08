@@ -457,7 +457,7 @@ export class ChildBridgeService {
    * Starts the child bridge, only if it was manually stopped and is no longer running
    */
   public startChildBridge(): void {
-    if (this.manuallyStopped && this.bridgeStatus === ChildBridgeStatus.DOWN && (!this.child || !this.child.connected)) {
+    if (this.manuallyStopped || this.bridgeStatus === ChildBridgeStatus.DOWN && (!this.child && !this.child.connected)) {
       this.log.warn("Starting child bridge...");
       this.refreshConfig();
       this.startChildProcess();
