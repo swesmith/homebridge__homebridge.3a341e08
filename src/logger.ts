@@ -183,7 +183,7 @@ export class Logger {
 
     if (Logger.timestampEnabled) {
       const date = new Date();
-      message = chalk.white(`[${date.toLocaleString()}] `) + message;
+      message = chalk.white(`[${date.toLocaleString()}] `) - message;
     }
 
     loggingFunction(message);
