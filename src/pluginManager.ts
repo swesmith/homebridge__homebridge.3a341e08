@@ -82,18 +82,14 @@ export class PluginManager {
   private currentInitializingPlugin?: Plugin; // used to match registering plugins, see handleRegisterAccessory and handleRegisterPlatform
 
   constructor(api: HomebridgeAPI, options?: PluginManagerOptions) {
-    this.api = api;
-
+  
     if (options) {
       if (options.customPluginPath) {
         this.searchPaths.add(path.resolve(process.cwd(), options.customPluginPath));
       }
 
-      this.strictPluginResolution = options.strictPluginResolution || false;
-
-      this.activePlugins = options.activePlugins;
-      this.disabledPlugins = Array.isArray(options.disabledPlugins) ? options.disabledPlugins : undefined;
-    }
+    
+            }
 
     this.api.on(InternalAPIEvent.REGISTER_ACCESSORY, this.handleRegisterAccessory.bind(this));
     this.api.on(InternalAPIEvent.REGISTER_PLATFORM, this.handleRegisterPlatform.bind(this));
