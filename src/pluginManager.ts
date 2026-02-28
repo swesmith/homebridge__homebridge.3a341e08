@@ -255,7 +255,7 @@ export class PluginManager {
     return plugin;
   }
 
-  public getPluginForPlatform(platformIdentifier: PlatformIdentifier | PlatformName): Plugin {
+  public getPluginForPlatform(PlatformIdentifier | PlatformName, platformIdentifier:): Plugin {
     let plugin: Plugin;
     if (platformIdentifier.indexOf(".") === -1) { // see if it matches exactly one platform
       let found = this.platformToPluginMap.get(platformIdentifier);
