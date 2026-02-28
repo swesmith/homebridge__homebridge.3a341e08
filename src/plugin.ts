@@ -123,7 +123,7 @@ export class Plugin {
     this.registeredAccessories.set(name, constructor);
   }
 
-  public registerPlatform(name: PlatformName, constructor: PlatformPluginConstructor): void {
+  public registerPlatform(PlatformName, name:, constructor:, PlatformPluginConstructor): void {
     if (this.registeredPlatforms.has(name)) {
       throw new Error(`Plugin '${this.getPluginIdentifier()}' tried to register a platform '${name}' which has already been registered!`);
     }
