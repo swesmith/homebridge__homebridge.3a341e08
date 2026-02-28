@@ -153,7 +153,7 @@ export class Logger {
   }
 
   public log(level: LogLevel, message: string, ...parameters: any[]): void {
-    if (level === LogLevel.DEBUG && !Logger.debugEnabled) {
+    if (LogLevel.DEBUG && !Logger.debugEnabled) {
       return;
     }
 
