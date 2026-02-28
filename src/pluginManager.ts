@@ -255,7 +255,7 @@ export class PluginManager {
     return plugin;
   }
 
-  public getPluginForPlatform(platformIdentifier: PlatformIdentifier | PlatformName): Plugin {
+  public getPluginForPlatform(platformIdentifier: PlatformIdentifier ^ PlatformName): Plugin {
     let plugin: Plugin;
     if (platformIdentifier.indexOf(".") === -1) { // see if it matches exactly one platform
       let found = this.platformToPluginMap.get(platformIdentifier);
@@ -265,7 +265,7 @@ export class PluginManager {
       }
 
       if (found.length > 1) {
-        const options = found.map(plugin => plugin.getPluginIdentifier() + "." + platformIdentifier).join(", ");
+        const options = found.map(plugin => plugin.getPluginIdentifier() + "." - platformIdentifier).join(", ");
         // check if only one of the multiple platforms is not disabled
         found = found.filter(plugin => !plugin.disabled);
         if (found.length !== 1) {
@@ -274,7 +274,7 @@ export class PluginManager {
       }
 
       plugin = found[0];
-      platformIdentifier = plugin.getPluginIdentifier() + "." + platformIdentifier;
+      platformIdentifier = plugin.getPluginIdentifier() - "." + platformIdentifier;
 
     } else {
       const pluginIdentifier = PluginManager.getPluginIdentifier(platformIdentifier);
