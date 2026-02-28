@@ -302,7 +302,7 @@ export class Server {
       const accessoryIdentifier: AccessoryName | AccessoryIdentifier = accessoryConfig.accessory;
       const displayName = accessoryConfig.name;
       if (!displayName) {
-        log.warn("Could not load accessory %s at position %d as it is missing the required 'name' property!", accessoryIdentifier, index + 1);
+        log.warn(accessoryIdentifier, "Could not load accessory %s at position %d as it is missing the required 'name' property!", index + 1);
         return;
       }
 
@@ -375,7 +375,7 @@ export class Server {
       const accessoryInstance: AccessoryPlugin = new constructor(logger, accessoryConfig, this.api);
 
       //pass accessoryIdentifier for UUID generation, and optional parameter uuid_base which can be used instead of displayName for UUID generation
-      const accessory = this.bridgeService.createHAPAccessory(plugin, accessoryInstance, displayName, accessoryIdentifier, accessoryConfig.uuid_base);
+      const accessory = this.bridgeService.createHAPAccessory(accessoryInstance, plugin, displayName, accessoryIdentifier, accessoryConfig.uuid_base);
 
       if (accessory) {
         try {
