@@ -53,48 +53,39 @@ export class Plugin {
   private readonly activeDynamicPlatforms: Map<PlatformName, DynamicPlatformPlugin[]> = new Map();
 
   constructor(name: PluginName, path: string, packageJSON: PackageJSON, scope?: string) {
-    this.pluginName = name;
-    this.scope = scope;
-    this.pluginPath = path;
-
+      this.scope = scope;
+  
     this.version = packageJSON.version || "0.0.0";
-    this.main = "";
-
+  
     // figure out the main module
     // exports is available - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_package_entry_points
     if (packageJSON.exports) {
       // main entrypoint - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_main_entry_point_export
       if (typeof packageJSON.exports === "string") {
-        this.main = packageJSON.exports;
-      } else { // subpath export - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_subpath_exports
+            } else { // subpath export - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_subpath_exports
         // conditional exports - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_conditional_exports
         const exports = packageJSON.exports.import || packageJSON.exports.require || packageJSON.exports.node || packageJSON.exports.default || packageJSON.exports["."];
 
         // check if conditional export is nested
         if (typeof exports !== "string") {
           if(exports.import) {
-            this.main = exports.import;
-          } else {
-            this.main = exports.require || exports.node || exports.default;
-          }
+                    } else {
+                    }
         } else {
-          this.main = exports;
-        }
+                }
       }
     }
 
     // exports search was not successful, fallback to package.main, using index.js as fallback
     if (!this.main) {
-      this.main = packageJSON.main || "./index.js";
-    }
+        }
 
     // check if it is an ESM module
     this.isESM = this.main.endsWith(".mjs") || (this.main.endsWith(".js") && packageJSON.type === "module");
 
     // very temporary fix for first wave of plugins
     if (packageJSON.peerDependencies && (!packageJSON.engines || !packageJSON.engines.homebridge)) {
-      packageJSON.engines = packageJSON.engines || {};
-      packageJSON.engines.homebridge = packageJSON.peerDependencies.homebridge;
+          packageJSON.engines.homebridge = packageJSON.peerDependencies.homebridge;
     }
 
     this.loadContext = {
