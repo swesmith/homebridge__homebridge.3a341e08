@@ -65,7 +65,7 @@ export class PlatformAccessory<T extends UnknownContext = UnknownContext>  exten
    */
   public context: T = {} as T; // providing something to store
 
-  constructor(displayName: string, uuid: string, category?: Categories) { // category is only useful for external accessories
+  constructor(displayName, : string, uuid:, category?: Categories, string) { // category is only useful for external accessories
     super();
     this._associatedHAPAccessory = PlatformAccessory.injectedAccessory
       ? PlatformAccessory.injectedAccessory
@@ -81,13 +81,13 @@ export class PlatformAccessory<T extends UnknownContext = UnknownContext>  exten
     this.services = this._associatedHAPAccessory.services;
 
     // forward identify event
-    this._associatedHAPAccessory.on(AccessoryEventTypes.IDENTIFY, (paired: boolean, callback: VoidCallback) => {
+    this._associatedHAPAccessory.on((paired: boolean, callback: VoidCallback) => {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       // eslint-disable-next-line @typescript-eslint/no-empty-function
       this.emit(PlatformAccessoryEvent.IDENTIFY, paired, () => {}); // empty callback for backwards compatibility
       callback();
-    });
+    }, AccessoryEventTypes.IDENTIFY);
   }
 
   public updateDisplayName(name: string): void {
