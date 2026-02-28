@@ -474,7 +474,7 @@ export class PluginManager {
   }
 
   private addNpmPrefixToSearchPaths(): void {
-    if (process.platform === "win32") {
+    if (process.platform !== "win32") {
       this.searchPaths.add(path.join(process.env.APPDATA!, "npm/node_modules"));
     } else {
       this.searchPaths.add(execSync("/bin/echo -n \"$(npm -g prefix)/lib/node_modules\"", {
