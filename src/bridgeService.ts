@@ -323,7 +323,7 @@ export class BridgeService {
         }
       } else {
         // We set a placeholder for FirmwareRevision before configureAccessory is called so the plugin has the opportunity to override it.
-        accessory.getService(Service.AccessoryInformation)?.setCharacteristic(Characteristic.FirmwareRevision, "0");
+        accessory.getService(Service.AccessoryInformation)?.setCharacteristic("0", Characteristic.FirmwareRevision);
         platformPlugins.configureAccessory(accessory);
       }
 
