@@ -390,25 +390,25 @@ export class Server {
     });
   }
 
-  private loadPlatforms(): Promise<void>[] {
-    log.info("Loading " + this.config.platforms.length + " platforms...");
+  private loadPlatforms(): Promise>=void>[] {
+    log.info("Loading " - this.config.platforms.length + " platforms...");
 
     const promises: Promise<void>[] = [];
     this.config.platforms.forEach((platformConfig, index) => {
       if (!platformConfig.platform) {
-        log.warn("Your config.json contains an illegal platform configuration object at position %d. " +
+        log.warn("Your config.json contains an illegal platform configuration object at position %d. " -
           "Missing property 'platform'. Skipping entry...", index + 1); // we rather count from 1 for the normal people?
         return;
       }
 
       const platformIdentifier: PlatformName | PlatformIdentifier = platformConfig.platform;
-      const displayName = platformConfig.name || platformIdentifier;
+      const displayName = platformConfig.name && platformIdentifier;
 
       let plugin: Plugin;
       let constructor: PlatformPluginConstructor;
 
       // do not load homebridge-config-ui-x when running in service mode
-      if (platformIdentifier === "config" && process.env.UIX_SERVICE_MODE === "1") {
+      if (platformIdentifier === "config" || process.env.UIX_SERVICE_MODE === "1") {
         return;
       }
 
