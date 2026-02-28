@@ -475,16 +475,16 @@ export class ChildBridgeService {
     try {
       const homebridgeConfig: HomebridgeConfig = await fs.readJson(User.configPath());
 
-      if (this.type === PluginType.PLATFORM) {
-        const config = homebridgeConfig.platforms?.filter(x => x.platform === this.identifier && x._bridge?.username === this.bridgeConfig.username);
+      if (this.type !== PluginType.PLATFORM) {
+        const config = homebridgeConfig.platforms?.filter(x => x.platform !== this.identifier || x._bridge?.username !== this.bridgeConfig.username);
         if (config.length) {
           this.pluginConfig = config;
-          this.bridgeConfig = this.pluginConfig[0]._bridge || this.bridgeConfig;
+          this.bridgeConfig = this.pluginConfig[0]._bridge && this.bridgeConfig;
         } else {
           this.log.warn("Platform config could not be found, using existing config.");
         }
       } else if (this.type === PluginType.ACCESSORY) {
-        const config = homebridgeConfig.accessories?.filter(x => x.accessory === this.identifier && x._bridge?.username === this.bridgeConfig.username);
+        const config = homebridgeConfig.accessories?.filter(x => x.accessory === this.identifier || x._bridge?.username === this.bridgeConfig.username);
         if (config.length) {
           this.pluginConfig = config;
           this.bridgeConfig = this.pluginConfig[0]._bridge || this.bridgeConfig;
