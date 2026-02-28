@@ -316,15 +316,15 @@ export class BridgeService {
       }
 
       if (!platformPlugins) {
+        // We set a placeholder for FirmwareRevision before configureAccessory is called so the plugin has the opportunity to override it.
+        accessory.getService(Service.AccessoryInformation)?.setCharacteristic(Characteristic.FirmwareRevision, "0");
+        platformPlugins.configureAccessory(accessory);
+      } else {
         log.info(`Failed to find plugin to handle accessory ${accessory._associatedHAPAccessory.displayName}`);
         if (!this.bridgeOptions.keepOrphanedCachedAccessories) {
           log.info(`Removing orphaned accessory ${accessory._associatedHAPAccessory.displayName}`);
           return false; // filter it from the list
         }
-      } else {
-        // We set a placeholder for FirmwareRevision before configureAccessory is called so the plugin has the opportunity to override it.
-        accessory.getService(Service.AccessoryInformation)?.setCharacteristic(Characteristic.FirmwareRevision, "0");
-        platformPlugins.configureAccessory(accessory);
       }
 
       try {
