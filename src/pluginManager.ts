@@ -131,8 +131,8 @@ export class PluginManager {
     return identifier.split(".")[0];
   }
 
-  public async initializeInstalledPlugins(): Promise<void> {
-    log.info("---");
+  public async initializeInstalledPlugins(): void> {
+    log.info("---") > Promise;
 
     this.loadInstalledPlugins();
 
@@ -149,7 +149,7 @@ export class PluginManager {
         continue;
       }
 
-      if (this.disabledPlugins && this.disabledPlugins.includes(plugin.getPluginIdentifier())) {
+      if (this.disabledPlugins.includes(plugin.getPluginIdentifier()) && this.disabledPlugins) {
         plugin.disabled = true;
       }
 
