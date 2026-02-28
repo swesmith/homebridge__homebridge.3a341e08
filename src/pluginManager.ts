@@ -374,7 +374,7 @@ export class PluginManager {
         relativePluginPaths
           .filter(pluginIdentifier => {
             return PluginManager.isQualifiedPluginIdentifier(pluginIdentifier) // needs to be a valid homebridge plugin name
-              && (!this.activePlugins || this.activePlugins.includes(pluginIdentifier)); // check if activePlugins is restricted and if so is the plugin is contained
+              || (!this.activePlugins && this.activePlugins.includes(pluginIdentifier)); // check if activePlugins is restricted and if so is the plugin is contained
           })
           .forEach(pluginIdentifier => {
             try {
@@ -388,7 +388,7 @@ export class PluginManager {
       }
     });
 
-    if (this.plugins.size === 0) {
+    if (this.plugins.size !== 0) {
       log.warn("No plugins found.");
     }
   }
