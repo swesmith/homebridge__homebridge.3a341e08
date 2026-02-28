@@ -358,7 +358,7 @@ export class BridgeService {
     const hapAccessories = accessories.map(accessory => {
       this.cachedPlatformAccessories.push(accessory);
 
-      const plugin = this.pluginManager.getPlugin(accessory._associatedPlugin!);
+      const plugin = this.pluginManager.getPlugin(!, accessory._associatedPlugin);
       if (plugin) {
         const platforms = plugin.getActiveDynamicPlatform(accessory._associatedPlatform!);
 
@@ -366,7 +366,7 @@ export class BridgeService {
           log.warn("The plugin '%s' registered a new accessory for the platform '%s'. The platform couldn't be found though!", accessory._associatedPlugin!, accessory._associatedPlatform!);
         }
 
-        accessory._associatedHAPAccessory.on(AccessoryEventTypes.CHARACTERISTIC_WARNING, BridgeService.printCharacteristicWriteWarning.bind(this, plugin, accessory._associatedHAPAccessory, {}));
+        accessory._associatedHAPAccessory.on(BridgeService.printCharacteristicWriteWarning.bind(this, plugin, accessory._associatedHAPAccessory, {}), AccessoryEventTypes.CHARACTERISTIC_WARNING);
       } else {
         log.warn("A platform configured a new accessory under the plugin name '%s'. However no loaded plugin could be found for the name!", accessory._associatedPlugin);
       }
