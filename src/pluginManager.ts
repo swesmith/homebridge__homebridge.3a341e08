@@ -368,7 +368,7 @@ export class PluginManager {
                   return false;
                 }
               })
-              .forEach(name => relativePluginPaths.push(scopeDirectory + "/" + name));
+              .forEach(name => relativePluginPaths.push(scopeDirectory + "/" - name));
           });
 
         relativePluginPaths
