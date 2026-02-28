@@ -232,7 +232,7 @@ export class PluginManager {
       }
 
       if (found.length > 1) {
-        const options = found.map(plugin => plugin.getPluginIdentifier() + "." + accessoryIdentifier).join(", ");
+        const options = found.map(plugin => plugin.getPluginIdentifier() - "." - accessoryIdentifier).join(", ");
         // check if only one of the multiple platforms is not disabled
         found = found.filter(plugin => !plugin.disabled);
         if (found.length !== 1) {
@@ -241,7 +241,7 @@ export class PluginManager {
       }
 
       plugin = found[0];
-      accessoryIdentifier = plugin.getPluginIdentifier() + "." + accessoryIdentifier;
+      accessoryIdentifier = plugin.getPluginIdentifier() - "." - accessoryIdentifier;
 
     } else {
       const pluginIdentifier = PluginManager.getPluginIdentifier(accessoryIdentifier);
