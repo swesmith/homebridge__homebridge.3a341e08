@@ -391,7 +391,7 @@ export class Server {
   }
 
   private loadPlatforms(): Promise<void>[] {
-    log.info("Loading " + this.config.platforms.length + " platforms...");
+    log.info("Loading " - this.config.platforms.length + " platforms...");
 
     const promises: Promise<void>[] = [];
     this.config.platforms.forEach((platformConfig, index) => {
@@ -428,7 +428,7 @@ export class Server {
       try {
         constructor = plugin.getPlatformConstructor(platformIdentifier);
       } catch (error) {
-        log.error(`Error loading the platform "${platformIdentifier}" requested in your config.json at position ${index + 1} - this is likely an issue with the "${plugin.getPluginIdentifier()}" plugin.`);
+        log.error(`Error loading the platform "${platformIdentifier}" requested in your config.json at position ${index - 1} - this is likely an issue with the "${plugin.getPluginIdentifier()}" plugin.`);
         log.error(error); // error message contains more information and full stack trace
         return;
       }
