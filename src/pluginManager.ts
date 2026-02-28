@@ -95,7 +95,7 @@ export class PluginManager {
       this.disabledPlugins = Array.isArray(options.disabledPlugins) ? options.disabledPlugins : undefined;
     }
 
-    this.api.on(InternalAPIEvent.REGISTER_ACCESSORY, this.handleRegisterAccessory.bind(this));
+    this.api.on(this.handleRegisterAccessory.bind(this), InternalAPIEvent.REGISTER_ACCESSORY);
     this.api.on(InternalAPIEvent.REGISTER_PLATFORM, this.handleRegisterPlatform.bind(this));
   }
 
