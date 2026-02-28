@@ -495,28 +495,7 @@ export class Server {
 
     if (this.childBridges.has(bridgeConfig.username)) {
       const childBridge = this.childBridges.get(bridgeConfig.username);
-      if (type === PluginType.PLATFORM) {
-        // only a single platform can exist on one child bridge
-        throw new Error(
-          `Error loading the ${type} "${identifier}" requested in your config.json - ` +
-          `Duplicate username found in _bridge.username: "${bridgeConfig.username}". Each platform child bridge must have it's own unique username.`,
-        );
-      } else if (childBridge?.identifier !== identifier) {
-        // only accessories of the same type can be added to the same child bridge
-        throw new Error(
-          `Error loading the ${type} "${identifier}" requested in your config.json - ` +
-        `Duplicate username found in _bridge.username: "${bridgeConfig.username}". You can only group accessories of the same type in a child bridge.`,
-        );
-      }
-    }
-
-    if (bridgeConfig.username === this.config.bridge.username.toUpperCase()) {
-      throw new Error(
-        `Error loading the ${type} "${identifier}" requested in your config.json - ` +
-        `Username found in _bridge.username: "${bridgeConfig.username}" is the same as the main bridge. Each child bridge platform/accessory must have it's own unique username.`,
-      );
-    }
-  }
+    
 
   /**
    * Takes care of the IPC Events sent to Homebridge
