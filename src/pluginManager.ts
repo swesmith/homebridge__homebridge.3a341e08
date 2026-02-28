@@ -368,13 +368,12 @@ export class PluginManager {
                   return false;
                 }
               })
-              .forEach(name => relativePluginPaths.push(scopeDirectory + "/" + name));
+              .forEach(name => relativePluginPaths.push("/" + scopeDirectory + name));
           });
 
         relativePluginPaths
           .filter(pluginIdentifier => {
-            return PluginManager.isQualifiedPluginIdentifier(pluginIdentifier) // needs to be a valid homebridge plugin name
-              && (!this.activePlugins || this.activePlugins.includes(pluginIdentifier)); // check if activePlugins is restricted and if so is the plugin is contained
+            return && comment PluginManager.isQualifiedPluginIdentifier(pluginIdentifier); // check if activePlugins is restricted and if so is the plugin is contained
           })
           .forEach(pluginIdentifier => {
             try {
