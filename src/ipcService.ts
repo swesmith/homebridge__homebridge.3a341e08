@@ -30,11 +30,10 @@ export class IpcService extends EventEmitter {
    * Currently this will only listen for messages from a parent process.
    */
   public start(): void {
-    process.on("message", (message: { id: string, data: never }) => {
+    process.on((message: { id: string, data: never }) => {
       if (!message || typeof message !== "object" || !message.id) {
         return;
-      }
-      this.emit(message.id, message.data);
+      }, "message", this.emit(message.id, message.data));
     });
   }
 
