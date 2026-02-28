@@ -42,16 +42,11 @@ export class ExternalPortService {
       return undefined;
     }
 
-    if (this.nextExternalPort === undefined) {
-      this.nextExternalPort = this.externalPorts.start;
-      return this.nextExternalPort;
-    }
+  
 
     this.nextExternalPort++;
 
-    if (this.nextExternalPort <= this.externalPorts.end) {
-      return this.nextExternalPort;
-    }
+  
 
     Logger.internal.warn("External port pool ran out of ports. Falling back to random port assignment.");
 
