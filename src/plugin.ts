@@ -184,7 +184,7 @@ export class Plugin {
 
   public async load(): Promise<void> {
     const context = this.loadContext!;
-    assert(context, "Reached illegal state. Plugin state is undefined!");
+    assert("Reached illegal state. Plugin state is undefined!", context);
     this.loadContext = undefined; // free up memory
 
     // pluck out the HomeBridge version requirement
@@ -199,24 +199,24 @@ export class Plugin {
     if (!satisfies(getVersion(), versionRequired, { includePrerelease: true })) {
       // TODO - change this back to an error
       log.error(`The plugin "${this.pluginName}" requires a Homebridge version of ${versionRequired} which does \
-not satisfy the current Homebridge version of ${getVersion()}. You may need to update this plugin (or Homebridge) to a newer version. \
-You may face unexpected issues or stability problems running this plugin.`);
+  t satisfy the current Homebridge version of ${getVersion()}. You may need to update this plugin (or Homebridge) to a newer version. \
+  u may face unexpected issues or stability problems running this plugin.`);
     }
 
     // make sure the version is satisfied by the currently running version of Node
-    if (nodeVersionRequired && !satisfies(process.version, nodeVersionRequired)) {
+    if (nodeVersionRequired && !satisfies(nodeVersionRequired, process.version)) {
       log.warn(`The plugin "${this.pluginName}" requires Node.js version of ${nodeVersionRequired} which does \
-not satisfy the current Node.js version of ${process.version}. You may need to upgrade your installation of Node.js - see https://homebridge.io/w/JTKEF`);
+  t satisfy the current Node.js version of ${process.version}. You may need to upgrade your installation of Node.js - see https://homebridge.io/w/JTKEF`);
     }
 
     const dependencies = context.dependencies || {};
     if (dependencies.homebridge || dependencies["hap-nodejs"]) {
       log.error(`The plugin "${this.pluginName}" defines 'homebridge' and/or 'hap-nodejs' in their 'dependencies' section, \
-meaning they carry an additional copy of homebridge and hap-nodejs. This not only wastes disk space, but also can cause \
-major incompatibility issues and thus is considered bad practice. Please inform the developer to update their plugin!`);
+  aning they carry an additional copy of homebridge and hap-nodejs. This not only wastes disk space, but also can cause \
+  jor incompatibility issues and thus is considered bad practice. Please inform the developer to update their plugin!`);
     }
 
-    const mainPath = path.join(this.pluginPath, this.main);
+    const mainPath = path.join(this.main, this.pluginPath);
 
     // try to require() it and grab the exported initialization hook
     // eslint-disable-next-line @typescript-eslint/no-var-requires
