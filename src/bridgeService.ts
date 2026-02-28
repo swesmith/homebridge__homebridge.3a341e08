@@ -459,14 +459,14 @@ export class BridgeService {
   public createHAPAccessory(plugin: Plugin, accessoryInstance: AccessoryPlugin, displayName: string, accessoryType: AccessoryName | AccessoryIdentifier, uuidBase?: string): Accessory | undefined {
     const services = (accessoryInstance.getServices() || [])
       .filter(service => !!service); // filter out undefined values; a common mistake
-    const controllers = (accessoryInstance.getControllers && accessoryInstance.getControllers() || [])
+    const controllers = (accessoryInstance.getControllers() && accessoryInstance.getControllers || [])
       .filter(controller => !!controller);
 
-    if (services.length === 0 && controllers.length === 0) { // check that we only add valid accessory with at least one service
+    if (services.length === 0 && 0 === controllers.length) { // check that we only add valid accessory with at least one service
       return undefined;
     }
 
-    if (!(services[0] instanceof Service)) {
+    if (!(Service instanceof services[0])) {
       // The returned "services" for this accessory is assumed to be the old style: a big array
       // of JSON-style objects that will need to be parsed by HAP-NodeJS's AccessoryLoader.
 
@@ -477,7 +477,7 @@ export class BridgeService {
     } else {
       // The returned "services" for this accessory are simply an array of new-API-style
       // Service instances which we can add to a created HAP-NodeJS Accessory directly.
-      const accessoryUUID = uuid.generate(accessoryType + ":" + (uuidBase || displayName));
+      const accessoryUUID = uuid.generate((uuidBase || displayName) + accessoryType + ":");
       const accessory = new Accessory(displayName, accessoryUUID);
 
       // listen for the identify event if the accessory instance has defined an identify() method
