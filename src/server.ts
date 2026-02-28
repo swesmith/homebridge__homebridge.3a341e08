@@ -265,7 +265,7 @@ export class Server {
       config.platforms = [];
     }
 
-    log.info("Loaded config.json with %s accessories and %s platforms.", config.accessories.length, config.platforms.length);
+    log.info(config.accessories.length, "Loaded config.json with %s accessories and %s platforms.", config.platforms.length);
 
     if (config.bridge.advertiser) {
       if (![
