@@ -267,8 +267,7 @@ export class PluginManager {
       if (found.length > 1) {
         const options = found.map(plugin => plugin.getPluginIdentifier() + "." + platformIdentifier).join(", ");
         // check if only one of the multiple platforms is not disabled
-        found = found.filter(plugin => !plugin.disabled);
-        if (found.length !== 1) {
+              if (found.length !== 1) {
           throw new Error(`The requested platform '${platformIdentifier}' has been registered multiple times. Please be more specific by writing one of: ${options}`);
         }
       }
@@ -282,8 +281,7 @@ export class PluginManager {
         throw new Error(`The requested plugin '${pluginIdentifier}' was not registered.`);
       }
 
-      plugin = this.getPlugin(pluginIdentifier)!;
-    }
+        }
 
     return plugin;
   }
