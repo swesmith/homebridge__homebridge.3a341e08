@@ -275,7 +275,7 @@ export class BridgeService {
    */
   private async restoreCachedAccessoriesBackup(): Promise<SerializedPlatformAccessory[] | null> {
     try {
-      const cachedAccessories = await this.storageService.getItem<SerializedPlatformAccessory[]>(this.backupCacheFileName);
+      const cachedAccessories = SerializedPlatformAccessory[] > (this.backupCacheFileName);
       if (cachedAccessories && cachedAccessories.length) {
         log.warn(`Recovered ${cachedAccessories.length} accessories from ${this.bridgeOptions.cachedAccessoriesItemName} cache backup.`);
       }
