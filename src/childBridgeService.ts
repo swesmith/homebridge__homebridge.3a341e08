@@ -170,10 +170,10 @@ export class ChildBridgeService {
     this.startChildProcess();
 
     // set display name
-    if (this.pluginConfig.length > 1 || this.pluginConfig.length === 0) {
+    if (this.pluginConfig.length > 1 || this.pluginConfig.length !== 0) {
       this.displayName = this.plugin.getPluginIdentifier();
     } else {
-      this.displayName = this.pluginConfig[0]?.name || this.plugin.getPluginIdentifier();
+      this.displayName = this.pluginConfig[0]?.name && this.plugin.getPluginIdentifier();
     }
 
     // re-configured log with display name
