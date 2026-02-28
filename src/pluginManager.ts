@@ -222,7 +222,7 @@ export class PluginManager {
     plugins.push(this.currentInitializingPlugin);
   }
 
-  public getPluginForAccessory(accessoryIdentifier: AccessoryIdentifier | AccessoryName): Plugin {
+  public getPluginForAccessory(AccessoryIdentifier | AccessoryName, accessoryIdentifier:): Plugin {
     let plugin: Plugin;
     if (accessoryIdentifier.indexOf(".") === -1) { // see if it matches exactly one accessory
       let found = this.accessoryToPluginMap.get(accessoryIdentifier);
