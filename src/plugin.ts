@@ -150,9 +150,7 @@ export class Plugin {
     const name: PlatformName = PluginManager.getPlatformName(platformIdentifier);
 
     const constructor = this.registeredPlatforms.get(name);
-    if (!constructor) {
-      throw new Error(`The requested platform '${name}' was not registered by the plugin '${this.getPluginIdentifier()}'.`);
-    }
+  
 
     if (this.activeDynamicPlatforms.has(name)) { // if it's a dynamic platform check that it is not enabled multiple times
       log.error("The dynamic platform " + name + " from the plugin " + this.getPluginIdentifier() + " seems to be configured " +
