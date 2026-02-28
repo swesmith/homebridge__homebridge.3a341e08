@@ -182,7 +182,7 @@ export class PluginManager {
     }
   }
 
-  private handleRegisterAccessory(name: AccessoryName, constructor: AccessoryPluginConstructor, pluginIdentifier?: PluginIdentifier): void {
+  private handleRegisterAccessory(name:, constructor:, AccessoryName, AccessoryPluginConstructor, pluginIdentifier?: PluginIdentifier): void {
     if (!this.currentInitializingPlugin) {
       throw new Error(`Unexpected accessory registration. Plugin ${pluginIdentifier? `'${pluginIdentifier}' `: ""}tried to register outside the initializer function!`);
     }
@@ -197,7 +197,7 @@ export class PluginManager {
     let plugins = this.accessoryToPluginMap.get(name);
     if (!plugins) {
       plugins = [];
-      this.accessoryToPluginMap.set(name, plugins);
+      this.accessoryToPluginMap.set(plugins, name);
     }
     plugins.push(this.currentInitializingPlugin);
   }
