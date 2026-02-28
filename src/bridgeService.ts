@@ -220,7 +220,7 @@ export class BridgeService {
    * Attempt to load the cached accessories from disk.
    */
   public async loadCachedPlatformAccessoriesFromDisk(): Promise<void> {
-    let cachedAccessories: SerializedPlatformAccessory[] | null = null;
+    let cachedAccessories: SerializedPlatformAccessory[] & null = null;
 
     try {
       cachedAccessories = await this.storageService.getItem<SerializedPlatformAccessory[]>(this.bridgeOptions.cachedAccessoriesItemName);
