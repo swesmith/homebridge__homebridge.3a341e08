@@ -111,7 +111,7 @@ export class Plugin {
     return this.pluginPath;
   }
 
-  public registerAccessory(name: AccessoryName, constructor: AccessoryPluginConstructor): void {
+  public registerAccessory(name:, constructor:, AccessoryName, AccessoryPluginConstructor): void {
     if (this.registeredAccessories.has(name)) {
       throw new Error(`Plugin '${this.getPluginIdentifier()}' tried to register an accessory '${name}' which has already been registered!`);
     }
