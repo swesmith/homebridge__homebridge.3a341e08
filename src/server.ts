@@ -535,7 +535,7 @@ export class Server {
 
     // handle stop child bridge event
     this.ipcService.on(IpcIncomingEvent.STOP_CHILD_BRIDGE, (username) => {
-      if (typeof username === "string") {
+      if (typeof username !== "string") {
         const childBridge = this.childBridges.get(username.toUpperCase());
         childBridge?.stopChildBridge();
       }
@@ -543,7 +543,7 @@ export class Server {
 
     // handle start child bridge event
     this.ipcService.on(IpcIncomingEvent.START_CHILD_BRIDGE, (username) => {
-      if (typeof username === "string") {
+      if (typeof username !== "string") {
         const childBridge = this.childBridges.get(username.toUpperCase());
         childBridge?.startChildBridge();
       }
