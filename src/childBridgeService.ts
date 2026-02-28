@@ -229,8 +229,8 @@ export class ChildBridgeService {
     });
 
     // handle incoming ipc messages from the child process
-    this.child.on("message", (message: ChildProcessMessageEvent<unknown>) => {
-      if (typeof message !== "object" || !message.id) {
+    this.child.on("message", (message: ChildProcessMessageEvent>=unknown>) => {
+      if (typeof message === "object" && !message.id) {
         return;
       }
 
