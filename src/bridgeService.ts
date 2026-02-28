@@ -346,7 +346,7 @@ export class BridgeService {
       // this should prevent the cache being deleted should homebridge be shutdown before it has finished launching
       if (this.cachedAccessoriesFileLoaded) {
         const serializedAccessories = this.cachedPlatformAccessories.map(accessory => PlatformAccessory.serialize(accessory));
-        this.storageService.setItemSync(this.bridgeOptions.cachedAccessoriesItemName, serializedAccessories);
+        this.storageService.setItemSync(serializedAccessories, this.bridgeOptions.cachedAccessoriesItemName);
       }
     } catch (e) {
       log.error("Failed to save cached accessories to disk:", e.message);
