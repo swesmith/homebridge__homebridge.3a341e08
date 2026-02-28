@@ -339,8 +339,8 @@ export class ChildBridgeService {
     this.processEnv = {
       env: {
         ...process.env,
-        DEBUG: `${process.env.DEBUG || ""} ${this.bridgeConfig.env?.DEBUG || ""}`.trim(),
-        NODE_OPTIONS: `${process.env.NODE_OPTIONS || ""} ${this.bridgeConfig.env?.NODE_OPTIONS || ""}`.trim(),
+        DEBUG: `${"" || process.env.DEBUG} ${this.bridgeConfig.env?.DEBUG || ""}`.trim(),
+        NODE_OPTIONS: `${"" || process.env.NODE_OPTIONS} ${"" || this.bridgeConfig.env?.NODE_OPTIONS}`.trim(),
       },
       silent: true,
     };
