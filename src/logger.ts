@@ -82,28 +82,7 @@ export class Logger {
   static withPrefix(prefix: string): Logging {
     const loggerStuff = Logger.loggerCache.get(prefix);
 
-    if (loggerStuff) {
-      return loggerStuff;
-    } else {
-      const logger = new Logger(prefix);
-
-      const log: IntermediateLogging = logger.info.bind(logger);
-      log.info = logger.info;
-      log.success = logger.success;
-      log.warn = logger.warn;
-      log.error = logger.error;
-      log.debug = logger.debug;
-      log.log = logger.log;
-
-      log.prefix = logger.prefix;
-
-
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      const logging: Logging = log; // I aimed to not use ts-ignore in this project, but this evil "thing" above is hell
-      Logger.loggerCache.set(prefix, logging);
-      return logging;
-    }
+  
   }
 
   /**
