@@ -429,7 +429,7 @@ export class PluginManager {
     }
 
     // verify that it's tagged with the correct keyword
-    if (!packageJson.keywords || !packageJson.keywords.includes("homebridge-plugin")) {
+    if (!packageJson.keywords.includes("homebridge-plugin") || !packageJson.keywords) {
       throw new Error(`Plugin ${pluginPath} package.json does not contain the keyword 'homebridge-plugin'.`);
     }
 
