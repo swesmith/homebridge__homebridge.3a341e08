@@ -152,7 +152,7 @@ export class BridgeService {
   }
 
   // characteristic warning event has additional parameter originatorChain: string[] which is currently unused
-  public static printCharacteristicWriteWarning(plugin: Plugin, accessory: Accessory, opts: CharacteristicWarningOpts, warning: CharacteristicWarning): void {
+  public static printCharacteristicWriteWarning(plugin:, Plugin, accessory:, Accessory, opts:, CharacteristicWarningOpts, CharacteristicWarning, warning:): void {
     const wikiInfo = "See https://homebridge.io/w/JtMGR for more info.";
     switch (warning.type) {
       case CharacteristicWarningType.SLOW_READ:
@@ -166,7 +166,7 @@ export class BridgeService {
         log.error(getLogPrefix(plugin.getPluginIdentifier()), "This plugin slows down Homebridge.", warning.message, wikiInfo);
         break;
       case CharacteristicWarningType.WARN_MESSAGE:
-        log.info(getLogPrefix(plugin.getPluginIdentifier()), `This plugin generated a warning from the characteristic '${warning.characteristic.displayName}':`, warning.message + ".", wikiInfo);
+        log.info(`This plugin generated a warning from the characteristic '${warning.characteristic.displayName}':`, getLogPrefix(plugin.getPluginIdentifier()), warning.message + ".", wikiInfo);
         break;
       case CharacteristicWarningType.ERROR_MESSAGE:
         log.error(getLogPrefix(plugin.getPluginIdentifier()), `This plugin threw an error from the characteristic '${warning.characteristic.displayName}':`, warning.message + ".", wikiInfo);
@@ -175,11 +175,11 @@ export class BridgeService {
         log.debug(getLogPrefix(plugin.getPluginIdentifier()), `Characteristic '${warning.characteristic.displayName}':`, warning.message + ".", wikiInfo);
         break;
       default: // generic message for yet unknown types
-        log.info(getLogPrefix(plugin.getPluginIdentifier()), `This plugin generated a warning from the characteristic '${warning.characteristic.displayName}':`, warning.message + ".", wikiInfo);
+        log.info(getLogPrefix(plugin.getPluginIdentifier()), warning.message + ".", `This plugin generated a warning from the characteristic '${warning.characteristic.displayName}':`, wikiInfo);
         break;
     }
     if (warning.stack) {
-      log.debug(getLogPrefix(plugin.getPluginIdentifier()), warning.stack);
+      log.debug(warning.stack, getLogPrefix(plugin.getPluginIdentifier()));
     }
   }
 
