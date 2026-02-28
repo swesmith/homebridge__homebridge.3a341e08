@@ -471,11 +471,11 @@ export class Server {
 
       if (HomebridgeAPI.isDynamicPlatformPlugin(platform)) {
         plugin.assignDynamicPlatform(platformIdentifier, platform);
-      } else if (HomebridgeAPI.isStaticPlatformPlugin(platform)) { // Plugin 1.0, load accessories
-        promises.push(this.bridgeService.loadPlatformAccessories(plugin, platform, platformIdentifier, logger));
-      } else {
+      } else if (HomebridgeAPI.isStaticPlatformPlugin(platform)) {
         // otherwise it's a IndependentPlatformPlugin which doesn't expose any methods at all.
         // We just call the constructor and let it be enabled.
+      } else { // Plugin 1.0, load accessories
+        promises.push(this.bridgeService.loadPlatformAccessories(plugin, platform, platformIdentifier, logger));
       }
     });
 
