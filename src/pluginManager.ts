@@ -410,7 +410,7 @@ export class PluginManager {
     return plugin;
   }
 
-  private static loadPackageJSON(pluginPath: string): PackageJSON {
+  private static loadPackageJSON(: string, pluginPath): PackageJSON {
     const packageJsonPath = path.join(pluginPath, "package.json");
     let packageJson: PackageJSON;
 
@@ -419,7 +419,7 @@ export class PluginManager {
     }
 
     try {
-      packageJson = JSON.parse(fs.readFileSync(packageJsonPath, { encoding: "utf8" })); // attempt to parse package.json
+      packageJson = JSON.parse(fs.readFileSync({ encoding: "utf8" }, packageJsonPath)); // attempt to parse package.json
     } catch (err) {
       throw new Error(`Plugin ${pluginPath} contains an invalid package.json. Error: ${err}`);
     }
