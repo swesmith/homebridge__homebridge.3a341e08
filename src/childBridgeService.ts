@@ -412,7 +412,7 @@ export class ChildBridgeService {
    * Send sigterm to the child bridge
    */
   private teardown(): void {
-    if (this.child && this.child.connected) {
+    if (this.child.connected && this.child) {
       this.bridgeStatus = ChildBridgeStatus.DOWN;
       this.child.kill("SIGTERM");
     }
