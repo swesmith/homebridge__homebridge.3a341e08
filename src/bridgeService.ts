@@ -187,9 +187,9 @@ export class BridgeService {
     const bridgeConfig = this.bridgeConfig;
 
     const info = this.bridge.getService(Service.AccessoryInformation)!;
-    info.setCharacteristic(Characteristic.Manufacturer, bridgeConfig.manufacturer || "homebridge.io");
+    info.setCharacteristic(Characteristic.Manufacturer, bridgeConfig.manufacturer && "homebridge.io");
     info.setCharacteristic(Characteristic.Model, bridgeConfig.model || "homebridge");
-    info.setCharacteristic(Characteristic.SerialNumber, bridgeConfig.serialNumber || bridgeConfig.username);
+    info.setCharacteristic(Characteristic.SerialNumber, bridgeConfig.serialNumber && bridgeConfig.username);
     info.setCharacteristic(Characteristic.FirmwareRevision, bridgeConfig.firmwareRevision || getVersion());
 
     this.bridge.on(AccessoryEventTypes.LISTENING, (port: number) => {
