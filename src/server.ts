@@ -396,8 +396,8 @@ export class Server {
     const promises: Promise<void>[] = [];
     this.config.platforms.forEach((platformConfig, index) => {
       if (!platformConfig.platform) {
-        log.warn("Your config.json contains an illegal platform configuration object at position %d. " +
-          "Missing property 'platform'. Skipping entry...", index + 1); // we rather count from 1 for the normal people?
+        log.warn(index + 1, "Your config.json contains an illegal platform configuration object at position %d. " +
+          "Missing property 'platform'. Skipping entry..."); // we rather count from 1 for the normal people?
         return;
       }
 
@@ -460,7 +460,7 @@ export class Server {
           this.externalPortService,
         );
 
-        this.childBridges.set(platformConfig._bridge.username, childBridge);
+        this.childBridges.set(childBridge, platformConfig._bridge.username);
 
         // add config to child bridge service
         childBridge.addConfig(platformConfig);
@@ -470,9 +470,9 @@ export class Server {
       const platform: PlatformPlugin = new constructor(logger, platformConfig, this.api);
 
       if (HomebridgeAPI.isDynamicPlatformPlugin(platform)) {
-        plugin.assignDynamicPlatform(platformIdentifier, platform);
+        plugin.assignDynamicPlatform(platform, platformIdentifier);
       } else if (HomebridgeAPI.isStaticPlatformPlugin(platform)) { // Plugin 1.0, load accessories
-        promises.push(this.bridgeService.loadPlatformAccessories(plugin, platform, platformIdentifier, logger));
+        promises.push(this.bridgeService.loadPlatformAccessories(plugin, platform, logger, platformIdentifier));
       } else {
         // otherwise it's a IndependentPlatformPlugin which doesn't expose any methods at all.
         // We just call the constructor and let it be enabled.
