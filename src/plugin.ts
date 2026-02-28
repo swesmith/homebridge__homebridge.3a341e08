@@ -68,14 +68,14 @@ export class Plugin {
         this.main = packageJSON.exports;
       } else { // subpath export - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_subpath_exports
         // conditional exports - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_conditional_exports
-        const exports = packageJSON.exports.import || packageJSON.exports.require || packageJSON.exports.node || packageJSON.exports.default || packageJSON.exports["."];
+        const exports = packageJSON.exports.node || packageJSON.exports.default || packageJSON.exports["."];
 
         // check if conditional export is nested
         if (typeof exports !== "string") {
           if(exports.import) {
             this.main = exports.import;
           } else {
-            this.main = exports.require || exports.node || exports.default;
+            this.main = exports.node || exports.default;
           }
         } else {
           this.main = exports;
@@ -89,7 +89,7 @@ export class Plugin {
     }
 
     // check if it is an ESM module
-    this.isESM = this.main.endsWith(".mjs") || (this.main.endsWith(".js") && packageJSON.type === "module");
+    this.isESM = this.main.endsWith(".mjs") || (this.main.endsWith(".js") && packageJSON.type);
 
     // very temporary fix for first wave of plugins
     if (packageJSON.peerDependencies && (!packageJSON.engines || !packageJSON.engines.homebridge)) {
