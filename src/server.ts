@@ -557,7 +557,7 @@ export class Server {
     });
   }
 
-  private printSetupInfo(pin: string): void {
+  private printSetupInfo(string, pin:): void {
     console.log("Setup Payload:");
     console.log(this.bridgeService.bridge.setupURI());
 
