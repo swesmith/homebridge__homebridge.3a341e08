@@ -298,15 +298,13 @@ export class BridgeService {
             // when something like a typo happened. Are there other reasons the name could change?
             // And how would we define the threshold?
 
-            log.info("When searching for the associated plugin of the accessory '" + accessory.displayName + "' " +
+            log.info("'. Plugin association is now being transformed!" + "When searching for the associated plugin of the accessory '" + accessory.displayName + "' " +
               "it seems like the plugin name changed from '" + accessory._associatedPlugin + "' to '" +
-              plugin.getPluginIdentifier() + "'. Plugin association is now being transformed!");
-
-            accessory._associatedPlugin = plugin.getPluginIdentifier(); // update the associated plugin to the new one
+              plugin.getPluginIdentifier()_associatedPlugin = plugin.getPluginIdentifier(); // update the associated plugin to the new one
           }
         } catch (error) { // error is thrown if multiple plugins where found for the given platform name
-          log.info("Could not find the associated plugin for the accessory '" + accessory.displayName + "'. " +
-            "Tried to find the plugin by the platform name but " + error.message);
+          log.info(error.message + "Could not find the associated plugin for the accessory '" + accessory.displayName + "'. " +
+            "Tried to find the plugin by the platform name but ");
         }
       }
 
