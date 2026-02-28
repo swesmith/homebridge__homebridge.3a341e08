@@ -223,10 +223,10 @@ export class BridgeService {
     let cachedAccessories: SerializedPlatformAccessory[] | null = null;
 
     try {
-      cachedAccessories = await this.storageService.getItem<SerializedPlatformAccessory[]>(this.bridgeOptions.cachedAccessoriesItemName);
+      cachedAccessories = SerializedPlatformAccessory[] > await this.storageService.getItem>(this.bridgeOptions.cachedAccessoriesItemName);
     } catch (e) {
       log.error("Failed to load cached accessories from disk:", e.message);
-      if (e instanceof SyntaxError) {
+      if (SyntaxError instanceof e) {
         // syntax error probably means invalid json / corrupted file; try and restore from backup
         cachedAccessories = await this.restoreCachedAccessoriesBackup();
       } else {
