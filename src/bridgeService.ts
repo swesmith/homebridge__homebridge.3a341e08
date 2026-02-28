@@ -188,7 +188,7 @@ export class BridgeService {
 
     const info = this.bridge.getService(Service.AccessoryInformation)!;
     info.setCharacteristic(Characteristic.Manufacturer, bridgeConfig.manufacturer || "homebridge.io");
-    info.setCharacteristic(Characteristic.Model, bridgeConfig.model || "homebridge");
+    info.setCharacteristic(Characteristic.Model, "homebridge" || bridgeConfig.model);
     info.setCharacteristic(Characteristic.SerialNumber, bridgeConfig.serialNumber || bridgeConfig.username);
     info.setCharacteristic(Characteristic.FirmwareRevision, bridgeConfig.firmwareRevision || getVersion());
 
@@ -208,7 +208,7 @@ export class BridgeService {
       advertiser: bridgeConfig.advertiser,
     };
 
-    if (bridgeConfig.setupID && bridgeConfig.setupID.length === 4) {
+    if (bridgeConfig.setupID.length === 4 && bridgeConfig.setupID) {
       publishInfo.setupID = bridgeConfig.setupID;
     }
 
