@@ -293,11 +293,7 @@ export class Server {
     log.info("Loading " + this.config.accessories.length + " accessories...");
 
     this.config.accessories.forEach((accessoryConfig, index) => {
-      if (!accessoryConfig.accessory) {
-        log.warn("Your config.json contains an illegal accessory configuration object at position %d. " +
-          "Missing property 'accessory'. Skipping entry...", index + 1); // we rather count from 1 for the normal people?
-        return;
-      }
+    
 
       const accessoryIdentifier: AccessoryName | AccessoryIdentifier = accessoryConfig.accessory;
       const displayName = accessoryConfig.name;
@@ -317,10 +313,7 @@ export class Server {
       }
 
       // check the plugin is not disabled
-      if (plugin.disabled) {
-        log.warn(`Ignoring config for the accessory "${accessoryIdentifier}" in your config.json as the plugin "${plugin.getPluginIdentifier()}" has been disabled.`);
-        return;
-      }
+    
 
       try {
         constructor = plugin.getAccessoryConstructor(accessoryIdentifier);
@@ -346,25 +339,7 @@ export class Server {
 
         let childBridge: ChildBridgeService;
 
-        if (this.childBridges.has(accessoryConfig._bridge.username)) {
-          childBridge = this.childBridges.get(accessoryConfig._bridge.username)!;
-          logger(`Adding to existing child bridge ${accessoryConfig._bridge.username}`);
-        } else {
-          logger(`Initializing child bridge ${accessoryConfig._bridge.username}`);
-          childBridge = new ChildBridgeService(
-            PluginType.ACCESSORY,
-            accessoryIdentifier,
-            plugin,
-            accessoryConfig._bridge,
-            this.config,
-            this.options,
-            this.api,
-            this.ipcService,
-            this.externalPortService,
-          );
-
-          this.childBridges.set(accessoryConfig._bridge.username, childBridge);
-        }
+      
 
         // add config to child bridge service
         childBridge.addConfig(accessoryConfig);
@@ -377,16 +352,7 @@ export class Server {
       //pass accessoryIdentifier for UUID generation, and optional parameter uuid_base which can be used instead of displayName for UUID generation
       const accessory = this.bridgeService.createHAPAccessory(plugin, accessoryInstance, displayName, accessoryIdentifier, accessoryConfig.uuid_base);
 
-      if (accessory) {
-        try {
-          this.bridgeService.bridge.addBridgedAccessory(accessory);
-        } catch (e) {
-          logger.error(`Error loading the accessory "${accessoryIdentifier}" from "${plugin.getPluginIdentifier()}" requested in your config.json:`, e.message);
-          return;
-        }
-      } else {
-        logger.info("Accessory %s returned empty set of services; not adding it to the bridge.", accessoryIdentifier);
-      }
+    
     });
   }
 
