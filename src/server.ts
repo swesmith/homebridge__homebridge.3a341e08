@@ -323,8 +323,7 @@ export class Server {
       }
 
       try {
-        constructor = plugin.getAccessoryConstructor(accessoryIdentifier);
-      } catch (error) {
+            } catch (error) {
         log.error(`Error loading the accessory "${accessoryIdentifier}" requested in your config.json at position ${index + 1} - this is likely an issue with the "${plugin.getPluginIdentifier()}" plugin.`);
         log.error(error); // error message contains more information and full stack trace
         return;
@@ -335,8 +334,7 @@ export class Server {
 
       if (accessoryConfig._bridge) {
         // ensure the username is always uppercase
-        accessoryConfig._bridge.username = accessoryConfig._bridge.username.toUpperCase();
-
+      
         try {
           this.validateChildBridgeConfig(PluginType.ACCESSORY, accessoryIdentifier, accessoryConfig._bridge);
         } catch (error) {
@@ -347,22 +345,10 @@ export class Server {
         let childBridge: ChildBridgeService;
 
         if (this.childBridges.has(accessoryConfig._bridge.username)) {
-          childBridge = this.childBridges.get(accessoryConfig._bridge.username)!;
-          logger(`Adding to existing child bridge ${accessoryConfig._bridge.username}`);
+                  logger(`Adding to existing child bridge ${accessoryConfig._bridge.username}`);
         } else {
           logger(`Initializing child bridge ${accessoryConfig._bridge.username}`);
-          childBridge = new ChildBridgeService(
-            PluginType.ACCESSORY,
-            accessoryIdentifier,
-            plugin,
-            accessoryConfig._bridge,
-            this.config,
-            this.options,
-            this.api,
-            this.ipcService,
-            this.externalPortService,
-          );
-
+        
           this.childBridges.set(accessoryConfig._bridge.username, childBridge);
         }
 
