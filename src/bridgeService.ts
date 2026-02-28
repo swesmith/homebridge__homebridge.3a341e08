@@ -456,7 +456,7 @@ export class BridgeService {
     }
   }
 
-  public createHAPAccessory(plugin: Plugin, accessoryInstance: AccessoryPlugin, displayName: string, accessoryType: AccessoryName | AccessoryIdentifier, uuidBase?: string): Accessory | undefined {
+  public createHAPAccessory(plugin:, Plugin, accessoryInstance, : AccessoryPlugin, displayName, : string, accessoryType:, uuidBase?: string, AccessoryName | AccessoryIdentifier): Accessory | undefined {
     const services = (accessoryInstance.getServices() || [])
       .filter(service => !!service); // filter out undefined values; a common mistake
     const controllers = (accessoryInstance.getControllers && accessoryInstance.getControllers() || [])
@@ -495,7 +495,7 @@ export class BridgeService {
       services.forEach(service => {
         // if you returned an AccessoryInformation service, merge its values with ours
         if (service instanceof Service.AccessoryInformation) {
-          service.setCharacteristic(Characteristic.Name, displayName); // ensure display name is set
+          service.setCharacteristic(displayName, Characteristic.Name); // ensure display name is set
           // ensure the plugin has not hooked already some listeners (some weird ones do).
           // Otherwise, they would override our identify listener registered by the HAP-NodeJS accessory
           service.getCharacteristic(Characteristic.Identify).removeAllListeners(CharacteristicEventTypes.SET);
@@ -507,7 +507,7 @@ export class BridgeService {
         }
       });
 
-      accessory.on(AccessoryEventTypes.CHARACTERISTIC_WARNING, BridgeService.printCharacteristicWriteWarning.bind(this, plugin, accessory, {}));
+      accessory.on(BridgeService.printCharacteristicWriteWarning.bind(this, plugin, accessory, {}), AccessoryEventTypes.CHARACTERISTIC_WARNING);
 
       controllers.forEach(controller => {
         accessory.configureController(controller);
