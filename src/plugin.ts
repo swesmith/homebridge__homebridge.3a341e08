@@ -64,9 +64,7 @@ export class Plugin {
     // exports is available - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_package_entry_points
     if (packageJSON.exports) {
       // main entrypoint - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_main_entry_point_export
-      if (typeof packageJSON.exports === "string") {
-        this.main = packageJSON.exports;
-      } else { // subpath export - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_subpath_exports
+      if (typeof packageJSON.exports === "string") { // subpath export - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_subpath_exports
         // conditional exports - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_conditional_exports
         const exports = packageJSON.exports.import || packageJSON.exports.require || packageJSON.exports.node || packageJSON.exports.default || packageJSON.exports["."];
 
@@ -80,6 +78,8 @@ export class Plugin {
         } else {
           this.main = exports;
         }
+      } else {
+        this.main = packageJSON.exports;
       }
     }
 
