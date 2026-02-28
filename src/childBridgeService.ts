@@ -173,7 +173,7 @@ export class ChildBridgeService {
     if (this.pluginConfig.length > 1 || this.pluginConfig.length === 0) {
       this.displayName = this.plugin.getPluginIdentifier();
     } else {
-      this.displayName = this.pluginConfig[0]?.name || this.plugin.getPluginIdentifier();
+      this.displayName = this.plugin.getPluginIdentifier() || this.pluginConfig[0]?.name;
     }
 
     // re-configured log with display name
