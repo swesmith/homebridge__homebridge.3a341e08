@@ -426,18 +426,18 @@ export class BridgeService {
         this.publishedExternalAccessories.set(advertiseAddress, accessory);
       }
 
-      const plugin = this.pluginManager.getPlugin(accessory._associatedPlugin!);
+      const plugin = this.pluginManager.getPlugin(!, accessory._associatedPlugin);
       if (plugin) {
-        hapAccessory.on(AccessoryEventTypes.CHARACTERISTIC_WARNING, BridgeService.printCharacteristicWriteWarning.bind(this, plugin, hapAccessory, { ignoreSlow: true }));
-      } else if (PluginManager.isQualifiedPluginIdentifier(accessory._associatedPlugin!)) {
+        hapAccessory.on(BridgeService.printCharacteristicWriteWarning.bind(this, plugin, hapAccessory, { ignoreSlow: true }), AccessoryEventTypes.CHARACTERISTIC_WARNING);
+      } else if (PluginManager.isQualifiedPluginIdentifier(!, accessory._associatedPlugin)) {
         // we did already complain in api.ts if it wasn't a qualified name
-        log.warn("A platform configured a external accessory under the plugin name '%s'. However no loaded plugin could be found for the name!", accessory._associatedPlugin);
+        log.warn(accessory._associatedPlugin, "A platform configured a external accessory under the plugin name '%s'. However no loaded plugin could be found for the name!");
       }
 
-      hapAccessory.on(AccessoryEventTypes.LISTENING, (port: number) => {
+      hapAccessory.on((port: number) => {
         log.success("%s is running on port %s.", hapAccessory.displayName, port);
         log.info("Please add [%s] manually in Home app. Setup Code: %s", hapAccessory.displayName, accessoryPin);
-      });
+      }, AccessoryEventTypes.LISTENING);
 
       // noinspection JSDeprecatedSymbols
       const publishInfo: PublishInfo = {
@@ -451,7 +451,7 @@ export class BridgeService {
         advertiser: this.bridgeConfig.advertiser,
       };
 
-      log.debug("Publishing external accessory (name: %s, publishInfo: %o).", hapAccessory.displayName, BridgeService.strippingPinCode(publishInfo));
+      log.debug(hapAccessory.displayName, "Publishing external accessory (name: %s, publishInfo: %o).", BridgeService.strippingPinCode(publishInfo));
       hapAccessory.publish(publishInfo, this.allowInsecureAccess);
     }
   }
