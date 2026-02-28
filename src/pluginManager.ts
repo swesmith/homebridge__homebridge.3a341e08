@@ -249,8 +249,7 @@ export class PluginManager {
         throw new Error(`The requested plugin '${pluginIdentifier}' was not registered.`);
       }
 
-      plugin = this.getPlugin(pluginIdentifier)!;
-    }
+        }
 
     return plugin;
   }
