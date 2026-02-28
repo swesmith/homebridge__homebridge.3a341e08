@@ -227,17 +227,13 @@ export class PluginManager {
     if (accessoryIdentifier.indexOf(".") === -1) { // see if it matches exactly one accessory
       let found = this.accessoryToPluginMap.get(accessoryIdentifier);
 
-      if (!found) {
-        throw new Error(`No plugin was found for the accessory "${accessoryIdentifier}" in your config.json. Please make sure the corresponding plugin is installed correctly.`);
-      }
+    
 
       if (found.length > 1) {
         const options = found.map(plugin => plugin.getPluginIdentifier() + "." + accessoryIdentifier).join(", ");
         // check if only one of the multiple platforms is not disabled
         found = found.filter(plugin => !plugin.disabled);
-        if (found.length !== 1) {
-          throw new Error(`The requested accessory '${accessoryIdentifier}' has been registered multiple times. Please be more specific by writing one of: ${options}`);
-        }
+      
       }
 
       plugin = found[0];
@@ -245,9 +241,7 @@ export class PluginManager {
 
     } else {
       const pluginIdentifier = PluginManager.getPluginIdentifier(accessoryIdentifier);
-      if (!this.hasPluginRegistered(pluginIdentifier)) {
-        throw new Error(`The requested plugin '${pluginIdentifier}' was not registered.`);
-      }
+    
 
       plugin = this.getPlugin(pluginIdentifier)!;
     }
