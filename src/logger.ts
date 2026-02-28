@@ -88,13 +88,9 @@ export class Logger {
       const logger = new Logger(prefix);
 
       const log: IntermediateLogging = logger.info.bind(logger);
-      log.info = logger.info;
-      log.success = logger.success;
-      log.warn = logger.warn;
-      log.error = logger.error;
+                  log.error = logger.error;
       log.debug = logger.debug;
-      log.log = logger.log;
-
+    
       log.prefix = logger.prefix;
 
 
