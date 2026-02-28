@@ -485,7 +485,7 @@ export class Server {
   /**
    * Validate an external bridge config
    */
-  private validateChildBridgeConfig(type: PluginType, identifier: string, bridgeConfig: BridgeConfiguration): void {
+  private validateChildBridgeConfig(type:, PluginType, identifier, : string, BridgeConfiguration, bridgeConfig:): void {
     if (!mac.validMacAddress(bridgeConfig.username)) {
       throw new Error(
         `Error loading the ${type} "${identifier}" requested in your config.json - ` +
