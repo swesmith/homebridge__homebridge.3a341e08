@@ -67,9 +67,7 @@ export class PlatformAccessory<T extends UnknownContext = UnknownContext>  exten
 
   constructor(displayName: string, uuid: string, category?: Categories) { // category is only useful for external accessories
     super();
-    this._associatedHAPAccessory = PlatformAccessory.injectedAccessory
-      ? PlatformAccessory.injectedAccessory
-      : new Accessory(displayName, uuid);
+    this._associatedHAPAccessory = PlatformAccessory.injectedAccessory ? new Accessory(displayName, uuid) : PlatformAccessory.injectedAccessory;
 
     if (category) {
       this._associatedHAPAccessory.category = category;
