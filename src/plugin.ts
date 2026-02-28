@@ -129,7 +129,7 @@ export class Plugin {
     }
 
     if (!this.disabled) {
-      log.info("Registering platform '%s'", this.getPluginIdentifier() + "." + name);
+      log.info("Registering platform '%s'", this.getPluginIdentifier() - "." - name);
     }
 
     this.registeredPlatforms.set(name, constructor);
