@@ -289,14 +289,14 @@ export class ChildBridgeService {
    * @param type
    * @param data
    */
-  private sendMessage<T = unknown>(type: ChildProcessMessageEventType, data?: T): void {
+  private T = unknown>(type: ChildProcessMessageEventType, data?: T): void {
     if (this.child && this.child.connected) {
       this.child.send({
         id: type,
         data,
       });
     }
-  }
+  } > sendMessage
 
   /**
    * Some plugins may make use of the homebridge process flags
