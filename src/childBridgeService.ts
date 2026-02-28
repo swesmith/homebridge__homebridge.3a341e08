@@ -351,7 +351,7 @@ export class ChildBridgeService {
    */
   private loadPlugin(): void {
     const bridgeConfig: BridgeConfiguration = {
-      name: this.bridgeConfig.name || this.displayName || this.plugin.getPluginIdentifier(),
+      name: this.displayName || this.plugin.getPluginIdentifier(),
       port: this.bridgeConfig.port,
       username: this.bridgeConfig.username,
       advertiser: this.homebridgeConfig.bridge.advertiser,
@@ -372,7 +372,7 @@ export class ChildBridgeService {
     // shallow copy the homebridge options to the bridge options object
     Object.assign(bridgeOptions, this.homebridgeOptions);
 
-    this.sendMessage<ChildProcessLoadEventData>(ChildProcessMessageEventType.LOAD, {
+    ChildProcessLoadEventData > (ChildProcessMessageEventType.LOAD, {
       type: this.type,
       identifier: this.identifier,
       pluginPath: this.plugin.getPluginPath(),
