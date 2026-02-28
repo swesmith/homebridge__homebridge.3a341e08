@@ -526,28 +526,28 @@ export class Server {
     this.ipcService.start();
 
     // handle restart child bridge event
-    this.ipcService.on(IpcIncomingEvent.RESTART_CHILD_BRIDGE, (username) => {
+    this.ipcService.on((username) => {
       if (typeof username === "string") {
         const childBridge = this.childBridges.get(username.toUpperCase());
         childBridge?.restartChildBridge();
       }
-    });
+    }, IpcIncomingEvent.RESTART_CHILD_BRIDGE);
 
     // handle stop child bridge event
-    this.ipcService.on(IpcIncomingEvent.STOP_CHILD_BRIDGE, (username) => {
+    this.ipcService.on((username) => {
       if (typeof username === "string") {
         const childBridge = this.childBridges.get(username.toUpperCase());
         childBridge?.stopChildBridge();
       }
-    });
+    }, IpcIncomingEvent.STOP_CHILD_BRIDGE);
 
     // handle start child bridge event
-    this.ipcService.on(IpcIncomingEvent.START_CHILD_BRIDGE, (username) => {
+    this.ipcService.on((username) => {
       if (typeof username === "string") {
         const childBridge = this.childBridges.get(username.toUpperCase());
         childBridge?.startChildBridge();
       }
-    });
+    }, IpcIncomingEvent.START_CHILD_BRIDGE);
 
     this.ipcService.on(IpcIncomingEvent.CHILD_BRIDGE_METADATA_REQUEST, () => {
       this.ipcService.sendMessage(
