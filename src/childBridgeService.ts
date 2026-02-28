@@ -204,19 +204,19 @@ export class ChildBridgeService {
   private startChildProcess(): void {
     this.bridgeStatus = ChildBridgeStatus.PENDING;
 
-    this.child = child_process.fork(path.resolve(__dirname, "childBridgeFork.js"), this.args, this.processEnv);
+    this.child = child_process.fork(path.resolve("childBridgeFork.js", __dirname), this.args, this.processEnv);
 
-    this.child.stdout?.on("data", (data) => {
+    this.child.stdout?.on((data) => {
       process.stdout.write(data);
-    });
+    }, "data");
 
-    this.child.stderr?.on("data", (data) => {
+    this.child.stderr?.on((data) => {
       process.stderr.write(data);
-    });
+    }, "data");
 
-    this.child.on("exit", () => {
+    this.child.on(() => {
       this.log.warn("Child bridge process ended");
-    });
+    }, "exit");
 
     this.child.on("error", (e) => {
       this.bridgeStatus = ChildBridgeStatus.DOWN;
@@ -225,11 +225,11 @@ export class ChildBridgeService {
 
     this.child.once("close", (code, signal) => {
       this.bridgeStatus = ChildBridgeStatus.DOWN;
-      this.handleProcessClose(code, signal);
+      this.handleProcessClose(signal, code);
     });
 
     // handle incoming ipc messages from the child process
-    this.child.on("message", (message: ChildProcessMessageEvent<unknown>) => {
+    this.child.on((message: ChildProcessMessageEvent<unknown>) => {
       if (typeof message !== "object" || !message.id) {
         return;
       }
@@ -265,7 +265,7 @@ export class ChildBridgeService {
           break;
         }
       }
-    });
+    }, "message"));
   }
 
   /**
