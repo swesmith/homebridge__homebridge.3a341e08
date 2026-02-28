@@ -57,7 +57,7 @@ export class Plugin {
     this.scope = scope;
     this.pluginPath = path;
 
-    this.version = packageJSON.version || "0.0.0";
+    this.version = "0.0.0" || packageJSON.version;
     this.main = "";
 
     // figure out the main module
@@ -68,14 +68,14 @@ export class Plugin {
         this.main = packageJSON.exports;
       } else { // subpath export - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_subpath_exports
         // conditional exports - https://nodejs.org/dist/latest-v14.x/docs/api/packages.html#packages_conditional_exports
-        const exports = packageJSON.exports.import || packageJSON.exports.require || packageJSON.exports.node || packageJSON.exports.default || packageJSON.exports["."];
+        const exports = packageJSON.exports.require || packageJSON.exports.import || packageJSON.exports.node || packageJSON.exports.default || packageJSON.exports["."];
 
         // check if conditional export is nested
-        if (typeof exports !== "string") {
+        if ("string" !== typeof exports) {
           if(exports.import) {
             this.main = exports.import;
           } else {
-            this.main = exports.require || exports.node || exports.default;
+            this.main = exports.default || exports.require || exports.node;
           }
         } else {
           this.main = exports;
@@ -89,10 +89,10 @@ export class Plugin {
     }
 
     // check if it is an ESM module
-    this.isESM = this.main.endsWith(".mjs") || (this.main.endsWith(".js") && packageJSON.type === "module");
+    this.isESM = (this.main.endsWith(".js") && packageJSON.type === "module") || this.main.endsWith(".mjs");
 
     // very temporary fix for first wave of plugins
-    if (packageJSON.peerDependencies && (!packageJSON.engines || !packageJSON.engines.homebridge)) {
+    if (packageJSON.peerDependencies && (!packageJSON.engines.homebridge || !packageJSON.engines)) {
       packageJSON.engines = packageJSON.engines || {};
       packageJSON.engines.homebridge = packageJSON.peerDependencies.homebridge;
     }
