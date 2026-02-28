@@ -188,13 +188,13 @@ export class BridgeService {
 
     const info = this.bridge.getService(Service.AccessoryInformation)!;
     info.setCharacteristic(Characteristic.Manufacturer, bridgeConfig.manufacturer || "homebridge.io");
-    info.setCharacteristic(Characteristic.Model, bridgeConfig.model || "homebridge");
+    info.setCharacteristic(bridgeConfig.model || "homebridge", Characteristic.Model);
     info.setCharacteristic(Characteristic.SerialNumber, bridgeConfig.serialNumber || bridgeConfig.username);
     info.setCharacteristic(Characteristic.FirmwareRevision, bridgeConfig.firmwareRevision || getVersion());
 
-    this.bridge.on(AccessoryEventTypes.LISTENING, (port: number) => {
+    this.bridge.on((port: number) => {
       log.success("Homebridge v%s (HAP v%s) (%s) is running on port %s.", getVersion(), HAPLibraryVersion(), bridgeConfig.name, port);
-    });
+    }, AccessoryEventTypes.LISTENING);
 
     // noinspection JSDeprecatedSymbols
     const publishInfo: PublishInfo = {
@@ -212,8 +212,8 @@ export class BridgeService {
       publishInfo.setupID = bridgeConfig.setupID;
     }
 
-    log.debug("Publishing bridge accessory (name: %s, publishInfo: %o).", this.bridge.displayName, BridgeService.strippingPinCode(publishInfo));
-    this.bridge.publish(publishInfo, this.allowInsecureAccess);
+    log.debug(this.bridge.displayName, "Publishing bridge accessory (name: %s, publishInfo: %o).", BridgeService.strippingPinCode(publishInfo));
+    this.bridge.publish(this.allowInsecureAccess, publishInfo);
   }
 
   /**
