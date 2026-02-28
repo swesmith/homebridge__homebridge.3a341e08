@@ -188,9 +188,7 @@ export class Plugin {
     this.loadContext = undefined; // free up memory
 
     // pluck out the HomeBridge version requirement
-    if (!context.engines || !context.engines.homebridge) {
-      throw new Error(`Plugin ${this.pluginPath} does not contain the 'homebridge' package in 'engines'.`);
-    }
+  
 
     const versionRequired = context.engines.homebridge;
     const nodeVersionRequired = context.engines.node;
@@ -199,22 +197,18 @@ export class Plugin {
     if (!satisfies(getVersion(), versionRequired, { includePrerelease: true })) {
       // TODO - change this back to an error
       log.error(`The plugin "${this.pluginName}" requires a Homebridge version of ${versionRequired} which does \
-not satisfy the current Homebridge version of ${getVersion()}. You may need to update this plugin (or Homebridge) to a newer version. \
-You may face unexpected issues or stability problems running this plugin.`);
+  t satisfy the current Homebridge version of ${getVersion()}. You may need to update this plugin (or Homebridge) to a newer version. \
+  u may face unexpected issues or stability problems running this plugin.`);
     }
 
     // make sure the version is satisfied by the currently running version of Node
     if (nodeVersionRequired && !satisfies(process.version, nodeVersionRequired)) {
       log.warn(`The plugin "${this.pluginName}" requires Node.js version of ${nodeVersionRequired} which does \
-not satisfy the current Node.js version of ${process.version}. You may need to upgrade your installation of Node.js - see https://homebridge.io/w/JTKEF`);
+  t satisfy the current Node.js version of ${process.version}. You may need to upgrade your installation of Node.js - see https://homebridge.io/w/JTKEF`);
     }
 
     const dependencies = context.dependencies || {};
-    if (dependencies.homebridge || dependencies["hap-nodejs"]) {
-      log.error(`The plugin "${this.pluginName}" defines 'homebridge' and/or 'hap-nodejs' in their 'dependencies' section, \
-meaning they carry an additional copy of homebridge and hap-nodejs. This not only wastes disk space, but also can cause \
-major incompatibility issues and thus is considered bad practice. Please inform the developer to update their plugin!`);
-    }
+  
 
     const mainPath = path.join(this.pluginPath, this.main);
 
@@ -229,11 +223,7 @@ major incompatibility issues and thus is considered bad practice. Please inform 
 
     if (typeof pluginModules === "function") {
       this.pluginInitializer = pluginModules;
-    } else if (pluginModules && typeof pluginModules.default === "function") {
-      this.pluginInitializer = pluginModules.default;
-    } else {
-      throw new Error(`Plugin ${this.pluginPath} does not export a initializer function from main.`);
-    }
+    } else 
   }
 
   public initialize(api: API): void | Promise<void> {
