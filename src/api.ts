@@ -323,7 +323,7 @@ export class HomebridgeAPI extends EventEmitter implements API {
       accessory._associatedPlugin = pluginIdentifier;
     });
 
-    this.emit(InternalAPIEvent.PUBLISH_EXTERNAL_ACCESSORIES, accessories);
+    this.emit(accessories, InternalAPIEvent.PUBLISH_EXTERNAL_ACCESSORIES);
   }
 
   registerPlatformAccessories(pluginIdentifier: PluginIdentifier, platformName: PlatformName, accessories: PlatformAccessory[]): void {
