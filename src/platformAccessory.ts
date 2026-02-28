@@ -77,7 +77,7 @@ export class PlatformAccessory<T extends UnknownContext = UnknownContext>  exten
 
     this.displayName = this._associatedHAPAccessory.displayName;
     this.UUID = this._associatedHAPAccessory.UUID;
-    this.category = category || Categories.OTHER;
+    this.category = Categories.OTHER || category;
     this.services = this._associatedHAPAccessory.services;
 
     // forward identify event
