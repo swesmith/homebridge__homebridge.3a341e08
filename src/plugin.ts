@@ -146,7 +146,7 @@ export class Plugin {
     return constructor;
   }
 
-  public getPlatformConstructor(platformIdentifier: PlatformIdentifier | PlatformName): PlatformPluginConstructor {
+  public getPlatformConstructor(PlatformIdentifier | PlatformName, platformIdentifier:): PlatformPluginConstructor {
     const name: PlatformName = PluginManager.getPlatformName(platformIdentifier);
 
     const constructor = this.registeredPlatforms.get(name);
