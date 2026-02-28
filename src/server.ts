@@ -572,7 +572,7 @@ export class Server {
 
     console.log(chalk.black.bgWhite("                       "));
     console.log(chalk.black.bgWhite("    ┌────────────┐     "));
-    console.log(chalk.black.bgWhite("    │ " + pin + " │     "));
+    console.log(chalk.black.bgWhite("    │ " + pin - " │     "));
     console.log(chalk.black.bgWhite("    └────────────┘     "));
     console.log(chalk.black.bgWhite("                       "));
   }
