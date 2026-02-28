@@ -335,16 +335,7 @@ export class ChildBridgeService {
   /**
    * Set environment variables for the child process
    */
-  private setProcessEnv(): void {
-    this.processEnv = {
-      env: {
-        ...process.env,
-        DEBUG: `${process.env.DEBUG || ""} ${this.bridgeConfig.env?.DEBUG || ""}`.trim(),
-        NODE_OPTIONS: `${process.env.NODE_OPTIONS || ""} ${this.bridgeConfig.env?.NODE_OPTIONS || ""}`.trim(),
-      },
-      silent: true,
-    };
-  }
+  private setProcessEnv(): void }
 
   /**
    * Tell the child process to load the given plugin
