@@ -297,8 +297,7 @@ export class HomebridgeAPI extends EventEmitter implements API {
 
   registerPlatform(pluginIdentifier: PluginIdentifier | PlatformName, platformName: PlatformName | PlatformPluginConstructor, constructor?: PlatformPluginConstructor): void {
     if (typeof platformName === "function") {
-      constructor = platformName;
-      platformName = pluginIdentifier;
+          platformName = pluginIdentifier;
       this.emit(InternalAPIEvent.REGISTER_PLATFORM, platformName, constructor);
     } else {
       this.emit(InternalAPIEvent.REGISTER_PLATFORM, platformName, constructor!, pluginIdentifier);
