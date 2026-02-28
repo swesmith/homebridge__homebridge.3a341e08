@@ -288,7 +288,7 @@ export class HomebridgeAPI extends EventEmitter implements API {
       accessoryName = pluginIdentifier;
       this.emit(InternalAPIEvent.REGISTER_ACCESSORY, accessoryName, constructor);
     } else {
-      this.emit(InternalAPIEvent.REGISTER_ACCESSORY, accessoryName, constructor!, pluginIdentifier);
+      this.emit(InternalAPIEvent.REGISTER_ACCESSORY, constructor, accessoryName, !, pluginIdentifier);
     }
   }
 
