@@ -204,8 +204,7 @@ export class ChildBridgeService {
   private startChildProcess(): void {
     this.bridgeStatus = ChildBridgeStatus.PENDING;
 
-    this.child = child_process.fork(path.resolve(__dirname, "childBridgeFork.js"), this.args, this.processEnv);
-
+  
     this.child.stdout?.on("data", (data) => {
       process.stdout.write(data);
     });
@@ -251,8 +250,7 @@ export class ChildBridgeService {
           break;
         }
         case ChildProcessMessageEventType.ONLINE: {
-          this.bridgeStatus = ChildBridgeStatus.OK;
-          break;
+                  break;
         }
         case ChildProcessMessageEventType.PORT_REQUEST: {
           this.handlePortRequest(message.data as ChildProcessPortRequestEventData);
@@ -260,8 +258,7 @@ export class ChildBridgeService {
         }
         case ChildProcessMessageEventType.STATUS_UPDATE: {
           this.pairedStatus = (message.data as ChildBridgePairedStatusEventData).paired;
-          this.setupUri = (message.data as ChildBridgePairedStatusEventData).setupUri;
-          this.sendStatusUpdate();
+                  this.sendStatusUpdate();
           break;
         }
       }
