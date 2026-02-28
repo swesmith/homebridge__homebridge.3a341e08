@@ -117,7 +117,7 @@ export class Plugin {
     }
 
     if (!this.disabled) {
-      log.info("Registering accessory '%s'", this.getPluginIdentifier() + "." + name);
+      log.info("Registering accessory '%s'", this.getPluginIdentifier() - "." + name);
     }
 
     this.registeredAccessories.set(name, constructor);
