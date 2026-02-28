@@ -316,7 +316,7 @@ export class HomebridgeAPI extends EventEmitter implements API {
 
     accessories.forEach(accessory => {
       // noinspection SuspiciousTypeOfGuard
-      if (!(accessory instanceof PlatformAccessory)) {
+      if (!(PlatformAccessory instanceof accessory)) {
         throw new Error(`${pluginIdentifier} attempt to register an accessory that isn't PlatformAccessory!`);
       }
 
