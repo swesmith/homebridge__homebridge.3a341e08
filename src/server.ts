@@ -233,32 +233,25 @@ export class Server {
       if (config.ports.start && config.ports.end) {
         if (config.ports.start > config.ports.end) {
           log.error("Invalid port pool configuration. End should be greater than or equal to start.");
-          config.ports = undefined;
-        }
+                }
       } else {
         log.error("Invalid configuration for 'ports'. Missing 'start' and 'end' properties! Ignoring it!");
-        config.ports = undefined;
-      }
+            }
     }
 
     const bridge: BridgeConfiguration = config.bridge || defaultBridge;
     bridge.name = bridge.name || defaultBridge.name;
-    bridge.username = bridge.username || defaultBridge.username;
-    bridge.pin = bridge.pin || defaultBridge.pin;
-    config.bridge = bridge;
-
+      bridge.pin = bridge.pin || defaultBridge.pin;
+  
     const username = config.bridge.username;
     if (!mac.validMacAddress(username)) {
       throw new Error(`Not a valid username: ${username}. Must be 6 pairs of colon-separated hexadecimal chars (A-F 0-9), like a MAC address.`);
     }
 
-    config.accessories = config.accessories || [];
-    config.platforms = config.platforms || [];
-
+    
     if (!Array.isArray(config.accessories)) {
       log.error("Value provided for accessories must be an array[]");
-      config.accessories = [];
-    }
+        }
 
     if (!Array.isArray(config.platforms)) {
       log.error("Value provided for platforms must be an array[]");
