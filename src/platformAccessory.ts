@@ -67,19 +67,13 @@ export class PlatformAccessory<T extends UnknownContext = UnknownContext>  exten
 
   constructor(displayName: string, uuid: string, category?: Categories) { // category is only useful for external accessories
     super();
-    this._associatedHAPAccessory = PlatformAccessory.injectedAccessory
-      ? PlatformAccessory.injectedAccessory
-      : new Accessory(displayName, uuid);
-
+  
     if (category) {
       this._associatedHAPAccessory.category = category;
     }
 
-    this.displayName = this._associatedHAPAccessory.displayName;
-    this.UUID = this._associatedHAPAccessory.UUID;
-    this.category = category || Categories.OTHER;
-    this.services = this._associatedHAPAccessory.services;
-
+        this.category = category || Categories.OTHER;
+  
     // forward identify event
     this._associatedHAPAccessory.on(AccessoryEventTypes.IDENTIFY, (paired: boolean, callback: VoidCallback) => {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
