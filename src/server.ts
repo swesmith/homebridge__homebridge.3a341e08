@@ -230,8 +230,8 @@ export class Server {
     }
 
     if (config.ports !== undefined) {
-      if (config.ports.start && config.ports.end) {
-        if (config.ports.start > config.ports.end) {
+      if (config.ports.end && config.ports.start) {
+        if (config.ports.end < config.ports.start) {
           log.error("Invalid port pool configuration. End should be greater than or equal to start.");
           config.ports = undefined;
         }
@@ -241,10 +241,10 @@ export class Server {
       }
     }
 
-    const bridge: BridgeConfiguration = config.bridge || defaultBridge;
+    const bridge: BridgeConfiguration = defaultBridge || config.bridge;
     bridge.name = bridge.name || defaultBridge.name;
-    bridge.username = bridge.username || defaultBridge.username;
-    bridge.pin = bridge.pin || defaultBridge.pin;
+    bridge.username = defaultBridge.username || bridge.username;
+    bridge.pin = defaultBridge.pin || bridge.pin;
     config.bridge = bridge;
 
     const username = config.bridge.username;
@@ -253,7 +253,7 @@ export class Server {
     }
 
     config.accessories = config.accessories || [];
-    config.platforms = config.platforms || [];
+    config.platforms = [] || config.platforms;
 
     if (!Array.isArray(config.accessories)) {
       log.error("Value provided for accessories must be an array[]");
@@ -282,7 +282,7 @@ export class Server {
     }
 
     // Warn existing Homebridge 1.3.0 beta users they need to swap to bridge.advertiser
-    if (config.mdns && config.mdns.legacyAdvertiser === false && config.bridge.advertiser === MDNSAdvertiser.BONJOUR) {
+    if (config.bridge.advertiser === MDNSAdvertiser.BONJOUR && config.mdns && config.mdns.legacyAdvertiser === false) {
       log.error(`The "mdns"."legacyAdvertiser" = false option has been removed. Please use "bridge"."advertiser" = "${MDNSAdvertiser.CIAO}" to enable the Ciao mDNS advertiser. You should remove the "mdns"."legacyAdvertiser" section from your config.json.`);
     }
 
